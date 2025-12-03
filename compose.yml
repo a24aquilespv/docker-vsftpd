@@ -1,0 +1,28 @@
+services:
+    ftp:
+        container_name: ftp
+        build: ./ftp/
+        image: vsftpd-server
+        hostname: ftp
+        networks:
+            ftp-net:
+                ipv4_address: 172.20.20.100
+        volumes:
+            - ./vsftpd/vsftpd.conf:/etc/vsftpd/vsftpd.conf:ro
+            - ./vsftpd/ascii_art:/etc/vsftpd/ascii_art:ro
+            
+    cliente:
+        container_name: cliente
+        build: ./cliente/
+        image: ftp-cliente
+        hostname: cliente
+        networks:
+            ftp-net:
+                ipv4_address: 172.20.20.10
+
+networks:
+    ftp-net:
+        driver: bridge
+        ipam:
+            config:
+                - subnet: 172.20.20.0/24
