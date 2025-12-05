@@ -10,7 +10,9 @@ services:
         volumes:
             - ./vsftpd/vsftpd.conf:/etc/vsftpd/vsftpd.conf:ro
             - ./vsftpd/ascii_art:/etc/vsftpd/ascii_art:ro
-            
+            - ./vsftpd/chroot_users.list:/etc/vsftpd/chroot_users.list:ro
+            # - vsftpd-logs:/var/log/vsftpd.log
+
     cliente:
         container_name: cliente
         build: ./cliente/
@@ -26,3 +28,7 @@ networks:
         ipam:
             config:
                 - subnet: 172.20.20.0/24
+
+# volumes:
+#     vsftpd-logs:
+#         name: "vsftpd-logs"
