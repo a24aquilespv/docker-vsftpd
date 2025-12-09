@@ -20,6 +20,10 @@ chpasswd <<< 'sauron:abc123'
 /usr/bin/mkdir -p /sauron/uploads && /usr/bin/chown -R sauron:sauron /sauron/uploads \
 && /usr/bin/chmod 777 /sauron/uploads
 
+/usr/bin/mkdir -p /ftp_server/public_html && /usr/bin/chown -R root:root /ftp_server/public_html
+/usr/bin/chmod 755 /ftp_server
+/usr/bin/chmod 777 /ftp_server/public_html
+
 
 # Configurar los logs
 # Error del kernel (por andar dentro de un namespace):

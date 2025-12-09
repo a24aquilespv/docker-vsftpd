@@ -11,7 +11,8 @@ services:
             - ./vsftpd/vsftpd.conf:/etc/vsftpd/vsftpd.conf:ro
             - ./vsftpd/ascii_art:/etc/vsftpd/ascii_art:ro
             - ./vsftpd/chroot_users.list:/etc/vsftpd/chroot_users.list:ro
-            # - vsftpd-logs:/var/log/vsftpd.log
+            - ./vsftpd/vsftpd.key:/etc/ssl/private/vsftpd.key
+            - ./vsftpd/cert.pem:/etc/ssl/certs/vsftpd.pem
 
     cliente:
         container_name: cliente
@@ -21,6 +22,8 @@ services:
         networks:
             ftp-net:
                 ipv4_address: 172.20.20.10
+        volumes:
+            - ./vsftpd/cert.pem:/usr/local/share/ca-certificates/vsftpd.pem
 
 networks:
     ftp-net:
@@ -28,7 +31,3 @@ networks:
         ipam:
             config:
                 - subnet: 172.20.20.0/24
-
-# volumes:
-#     vsftpd-logs:
-#         name: "vsftpd-logs"
